@@ -28,6 +28,12 @@ pipeline {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
             }
         }
+        stage('Check Docker') {
+    steps {
+        bat 'where docker'
+        bat 'docker --version'
+    }
+}
     }
 
     post {

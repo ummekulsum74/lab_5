@@ -15,21 +15,22 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'C:\\Users\\kulsu\\AppData\\Local\\Programs\\Python\\Python314\\python.exe app.py'
+                
+   bat 'C:\\Users\\kulsu\\AppData\\Local\\Programs\\Python\\Python314\\python.exe app.py'
+             
             }
         }
 
         stage('3. Build & Tag Docker Image') {
-    steps {
-        bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" build -t localhost:5000/abh-app:3 .'
-    }
-}
+            steps {
+                bat '"C:\\Users\\kulsu\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% .'
+            }
+        }
 
-stage('4. Push Image to Registry') {
-    steps {
-        bat '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe" push localhost:5000/abh-app:3'
-    }
-
+        stage('4. Push Image to Registry') {
+            steps {
+                bat '"C:\\Users\\kulsu\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
+            }
         }
     }
 
